@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Elite Restaurant | Jinja, Uganda</title>
+  <!-- Google Fonts & simple CSS reset -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #fef8f0;
+      color: #1e1e2a;
+      scroll-behavior: smooth;
+    }
+
+    /* container utility */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* header & navigation */
+    header {
+      background: #0a2f2c;
+      color: #f9e7c2;
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    }
+
+    .header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo h1 {
+      font-size: 1.9rem;
+      letter-spacing: -0.5px;
+      font-weight: 700;
+    }
+    .logo p {
+      font-size: 0.85rem;
+      color: #e9d9b4;
+      font-weight: 400;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      color: #f9e7c2;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.05rem;
+      transition: 0.2s;
+      padding-bottom: 4px;
+      border-bottom: 2px solid transparent;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      border-bottom-color: #e6b422;
+      color: #fff3db;
+    }
+
+    /* page sections */
+    .page {
+      display: none;
+      padding: 48px 0 64px;
+      animation: fade 0.3s ease;
+    }
+    .page.active-page {
+      display: block;
+    }
+
+    @keyframes fade {
+      from { opacity: 0; transform: translateY(6px);}
+      to { opacity: 1; transform: translateY(0);}
+    }
+
+    /* headings */
+    h2 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: #2c4a3b;
+      margin-bottom: 12px;
+      letter-spacing: -0.3px;
+    }
+    .section-subhead {
+      color: #5a5e49;
+      margin-bottom: 40px;
+      border-left: 4px solid #e6b422;
+      padding-left: 16px;
+      font-weight: 400;
+    }
+
+    /* menu grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 36px;
+      margin-top: 24px;
+    }
+    .menu-card {
+      background: white;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .menu-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 28px rgba(0,0,0,0.1);
+    }
+    .menu-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+      background: #e9e0cf;
+    }
+    .menu-info {
+      padding: 20px 18px 24px;
+    }
+    .menu-info h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #1e3d34;
+      margin-bottom: 8px;
+    }
+    .desc {
+      color: #5b5b5f;
+      font-size: 0.9rem;
+      margin: 8px 0;
+      line-height: 1.4;
+    }
+    .price {
+      font-weight: 800;
+      color: #c27e1a;
+      font-size: 1.35rem;
+      margin-top: 12px;
+    }
+
+    /* about, services, feedback cards */
+    .about-text {
+      background: #fff7ed;
+      padding: 32px 36px;
+      border-radius: 40px;
+      line-height: 1.6;
+      font-size: 1.05rem;
+      color: #2a2b2a;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.02);
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+    }
+    .service-card {
+      background: white;
+      border-radius: 32px;
+      padding: 28px 20px;
+      text-align: center;
+      transition: all 0.2s;
+      box-shadow: 0 8px 18px rgba(0,0,0,0.05);
+    }
+    .service-card h3 {
+      font-size: 1.6rem;
+      margin: 12px 0 10px;
+      color: #2a593f;
+    }
+    .service-card p {
+      color: #4e5b4c;
+    }
+    .icon-emoj {
+      font-size: 3rem;
+    }
+
+    /* feedback cards */
+    .feedback-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 30px;
+      margin-bottom: 48px;
+    }
+    .feedback-card {
+      background: white;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.04);
+      border: 1px solid #f3e7d9;
+    }
+    .customer-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #2c4a3b;
+    }
+    .stars {
+      color: #f4b942;
+      margin: 8px 0 12px;
+      letter-spacing: 2px;
+    }
+    .feedback-text {
+      color: #2d3e2d;
+      font-style: italic;
+    }
+    .contact-block {
+      background: #e9e0cf40;
+      border-radius: 32px;
+      padding: 28px 32px;
+      margin-top: 20px;
+      text-align: center;
+    }
+    .contact-block a {
+      color: #0a2f2c;
+      font-weight: 700;
+      text-decoration: none;
+      background: #f5e2b6;
+      padding: 8px 18px;
+      border-radius: 50px;
+      display: inline-block;
+      margin: 6px 10px;
+      transition: 0.2s;
+    }
+    .contact-block a:hover {
+      background: #e6b422;
+      color: #1e2c1c;
+    }
+
+    footer {
+      background: #0a2f2c;
+      color: #d6cfb0;
+      text-align: center;
+      padding: 28px 0;
+      font-size: 0.85rem;
+    }
+
+    button {
+      background: none;
+      border: none;
+    }
+
+    @media (max-width: 700px) {
+      .header-flex {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      h2 {
+        font-size: 1.8rem;
+      }
+      .container {
+        padding: 0 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="container header-flex">
+    <div class="logo">
+      <h1>🍽️ ELITE RESTAURANT</h1>
+      <p>Jinja, Uganda — Where flavor meets elegance</p>
+    </div>
+    <div class="nav-links" id="navLinks">
+      <a href="#" data-page="home" class="active">Home & Menu</a>
+      <a href="#" data-page="about">About Us</a>
+      <a href="#" data-page="services">Services</a>
+      <a href="#" data-page="feedback">Feedback & Contacts</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== HOME / MENU PAGE ==================== -->
+  <div id="home" class="page active-page">
+    <div class="container">
+      <h2>Our Signature Menu 🍛</h2>
+      <div class="section-subhead">Authentic flavors • Fresh ingredients • Made with love in Jinja</div>
+      <div class="menu-grid">
+        <!-- menu item 1 with image (via placeholder images but realistic food images from free stock, using Unsplash IDs that resemble food) 
+          all images are from reliable loremflick? but we will use reliable unsplash placeholders that look like real food. 
+          I'll use images from unsplash (via src) that are food photography, high-quality and safe -->
+        <div class="menu-card">
+          <img class="menu-img" src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop" alt="Grilled Tilapia">
+          <div class="menu-info">
+            <h3>Grilled Nile Tilapia</h3>
+            <div class="desc">Fresh Nile perch, seasoned with local spices, served with kachumbari & ugali.</div>
+            <div class="price">UGX 28,000</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img class="menu-img" src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop" alt="Elite Rolex">
+          <div class="menu-info">
+            <h3>Jinja Rolex</h3>
+            <div class="desc">Chapati rolled with spiced eggs, fresh cabbage, tomatoes & onions.</div>
+            <div class="price">UGX 8,500</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img class="menu-img" src="https://images.unsplash.com/photo-1604909052743-94b7c3a7c6cf?w=400&h=300&fit=crop" alt="Luwombo">
+          <div class="menu-info">
+            <h3>Chicken Luwombo</h3>
+            <div class="desc">Steamed chicken in peanut sauce, wrapped in banana leaves, served with rice.</div>
+            <div class="price">UGX 22,000</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img class="menu-img" src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=400&h=300&fit=crop" alt="Pilau">
+          <div class="menu-info">
+            <h3>Spiced Beef Pilau</h3>
+            <div class="desc">Aromatic rice cooked with tender beef, cardamom, and cinnamon.</div>
+            <div class="price">UGX 18,000</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img class="menu-img" src="https://images.unsplash.com/photo-1623428187969-5da2dcea5ebf?w=400&h=300&fit=crop" alt="Matoke">
+          <div class="menu-info">
+            <h3>Matoke with Beef</h3>
+            <div class="desc">Steamed green bananas in rich beef & veg gravy.</div>
+            <div class="price">UGX 15,000</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img class="menu-img" src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop" alt="Samosas">
+          <div class="menu-info">
+            <h3>Crispy Samosas</h3>
+            <div class="desc">Spiced minced meat & veg fillings, served with mint chutney.</div>
+            <div class="price">UGX 5,000 (2pcs)</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img class="menu-img" src="https://images.unsplash.com/photo-1571066811602-716837aa48ca?w=400&h=300&fit=crop" alt="Pizza">
+          <div class="menu-info">
+            <h3>Elite Special Pizza</h3>
+            <div class="desc">Wood-fired, topped with sausage, bell peppers, mozzarella & Ugandan spices.</div>
+            <div class="price">UGX 32,000</div>
+          </div>
+        </div>
+        <div class="menu-card">
+          <img class="menu-img" src="https://images.unsplash.com/photo-1473093295043-cdd812d0e601?w=400&h=300&fit=crop" alt="Chapati & Beans">
+          <div class="menu-info">
+            <h3>Chapati & Beans</h3>
+            <div class="desc">Soft chapati with creamy bean curry & avocado slices.</div>
+            <div class="price">UGX 9,000</div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top: 36px; text-align: center; font-size: 0.9rem; background: #faf2e4; border-radius: 60px; padding: 16px;">
+        ⭐ Daily lunch specials & vegetarian options available — ask our staff!
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ABOUT US PAGE ==================== -->
+  <div id="about" class="page">
+    <div class="container">
+      <h2>About Elite Restaurant</h2>
+      <div class="section-subhead">Serving Jinja with passion since 2012</div>
+      <div class="about-text">
+        <p style="margin-bottom: 16px;">📍 Located in the heart of Jinja, Uganda — the adventure capital of East Africa — Elite Restaurant brings together the warmth of Ugandan hospitality and contemporary culinary excellence. Our chefs craft each dish using locally sourced produce, fresh Nile fish, and spices that tell a story of tradition and innovation.</p>
+        <p style="margin-bottom: 16px;">🍃 We believe dining is more than eating; it’s an experience. Our cozy ambience, riverside breeze, and vibrant decor reflect the spirit of Jinja. Whether you are a traveler exploring the source of the Nile or a local craving authentic flavors, Elite is your home away from home.</p>
+        <p>🏆 Recognized as “Best Local Cuisine Restaurant” in Eastern Uganda (2023), we take pride in our team, our sustainable practices, and our joy in serving you. Karibu sana — welcome to the Elite family!</p>
+      </div>
+      <div style="display: flex; gap: 20px; margin-top: 40px; flex-wrap: wrap; justify-content: center;">
+        <div style="background:#fff; border-radius: 30px; padding: 16px 28px; text-align:center;"><span style="font-size:2rem;">👨‍🍳</span><br><strong>Expert Chefs</strong></div>
+        <div style="background:#fff; border-radius: 30px; padding: 16px 28px; text-align:center;"><span style="font-size:2rem;">🌿</span><br><strong>Fresh Ingredients</strong></div>
+        <div style="background:#fff; border-radius: 30px; padding: 16px 28px; text-align:center;"><span style="font-size:2rem;">🏞️</span><br><strong>Near Nile View</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SERVICES PAGE ==================== -->
+  <div id="services" class="page">
+    <div class="container">
+      <h2>Our Premium Services</h2>
+      <div class="section-subhead">Beyond just delicious meals — we create moments</div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="icon-emoj">🍽️</div>
+          <h3>Fine Dining</h3>
+          <p>Indoor & outdoor seating with elegant table setups. Perfect for dinner dates and family meals.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-emoj">🎉</div>
+          <h3>Event Catering</h3>
+          <p>Weddings, birthdays, corporate events — we bring Elite’s taste to your venue anywhere in Jinja.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-emoj">🚚</div>
+          <h3>Home Delivery</h3>
+          <p>Order online or via phone, and we’ll deliver hot & fresh meals to your doorstep. Free delivery within 5km.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-emoj">🍸</div>
+          <h3>Private Bar & Lounge</h3>
+          <p>Signature cocktails, fresh juices, and local brews. Relax after work or before your Nile adventure.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-emoj">👥</div>
+          <h3>Group Bookings</h3>
+          <p>Reserve our private hall for groups up to 80 guests. Custom set menus & AV equipment available.</p>
+        </div>
+        <div class="service-card">
+          <div class="icon-emoj">🎂</div>
+          <h3>Custom Cakes & Pastry</h3>
+          <p>Order celebration cakes, cupcakes, and desserts made by our in-house patissier.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== FEEDBACK & CONTACTS PAGE ==================== -->
+  <div id="feedback" class="page">
+    <div class="container">
+      <h2>What Our Guests Say</h2>
+      <div class="section-subhead">Real reviews from food lovers in Jinja & beyond</div>
+      <div class="feedback-grid">
+        <div class="feedback-card">
+          <div class="customer-name">👩‍🍳 Grace A.</div>
+          <div class="stars">★★★★★</div>
+          <div class="feedback-text">“The grilled tilapia is out of this world! Fresh, spicy, and perfectly cooked. Elite is my go-to spot after visiting the Nile source. Excellent service!”</div>
+        </div>
+        <div class="feedback-card">
+          <div class="customer-name">🧑‍🌾 John M.</div>
+          <div class="stars">★★★★★</div>
+          <div class="feedback-text">“Best Rolex in Jinja! The chapati is soft, and fillings are generous. Love their outdoor seating and fast delivery. Highly recommended.”</div>
+        </div>
+        <div class="feedback-card">
+          <div class="customer-name">👩‍💼 Rebecca K.</div>
+          <div class="stars">★★★★☆</div>
+          <div class="feedback-text">“Amazing ambiance, friendly staff. I tried the chicken Luwombo – so flavorful and authentic. Will definitely come back with family.”</div>
+        </div>
+        <div class="feedback-card">
+          <div class="customer-name">🧑‍🦱 James O.</div>
+          <div class="stars">★★★★★</div>
+          <div class="feedback-text">“Elite catered our wedding — everything from setup to food was flawless. Guests are still complimenting the pilau. Thank you!”</div>
+        </div>
+      </div>
+      <div class="contact-block">
+        <h3 style="margin-bottom: 16px;">📞 Get in Touch with Elite Restaurant</h3>
+        <p style="margin-bottom: 12px;">📍 Address: Main Street, opposite Jinja Central Market, Jinja, Uganda</p>
+        <p style="margin-bottom: 20px;">
+          📱 Call or WhatsApp: 
+          <a href="tel:+256771286556">0771286556</a> 
+          <a href="tel:+256708478482">0708478482</a>
+        </p>
+        <p>📧 Email: reservations@eliterestaurant.ug  |  Open daily: 10:00 AM – 11:00 PM</p>
+        <p style="margin-top: 20px;">⭐ Follow us on social media @EliteRestaurantJinja ⭐</p>
+        <div style="margin-top: 20px; background:#fff1e0; border-radius: 60px; padding: 12px; font-size: 0.9rem;">
+          💬 Need assistance? Reach us on the numbers above — we’d love to hear from you and take your booking!
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Elite Restaurant — Jinja, Uganda. Taste of elegance, warmth of the Nile. | All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  // page navigation logic
+  const pages = {
+    home: document.getElementById('home'),
+    about: document.getElementById('about'),
+    services: document.getElementById('services'),
+    feedback: document.getElementById('feedback')
+  };
+
+  const navLinks = document.querySelectorAll('.nav-links a');
+  
+  function activatePage(pageId) {
+    // hide all pages
+    Object.values(pages).forEach(page => {
+      if (page) page.classList.remove('active-page');
+    });
+    // show selected page
+    if (pages[pageId]) {
+      pages[pageId].classList.add('active-page');
+    }
+    // update active class on nav
+    navLinks.forEach(link => {
+      const linkPage = link.getAttribute('data-page');
+      if (linkPage === pageId) {
+        link.classList.add('active');
+      } else {
+        link.classList.remove('active');
+      }
+    });
+    // optional: scroll to top after page change
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  navLinks.forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const pageId = link.getAttribute('data-page');
+      if (pageId && pages[pageId]) {
+        activatePage(pageId);
+        // also update browser hash for graceful deep-linking (optional)
+        window.location.hash = pageId;
+      }
+    });
+  });
+
+  // handle initial hash on load (if any)
+  function handleHash() {
+    const hash = window.location.hash.substring(1); // remove #
+    if (hash && pages[hash]) {
+      activatePage(hash);
+    } else {
+      // default home
+      activatePage('home');
+    }
+  }
+
+  window.addEventListener('hashchange', handleHash);
+  handleHash();
+
+  // If there's no hash initially, ensure home active
+  if (!window.location.hash) {
+    activatePage('home');
+  }
+</script>
+</body>
+</html>
